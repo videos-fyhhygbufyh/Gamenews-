@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameNews - Noticias de Videojuegos</title>
+    <style>
+        body { 
+            font-family: 'Arial', sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            color: #333; 
+        }
+        header { 
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%); 
+            color: white; 
+            text-align: center; 
+            padding: 30px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3); 
+        }
+        nav { 
+            background: #333; 
+            padding: 15px; 
+            text-align: center; 
+            border-bottom: 3px solid #ff6b6b; 
+        }
+        nav a { 
+            color: #ffa500; 
+            margin: 0 20px; 
+            text-decoration: none; 
+            font-weight: bold; 
+            transition: color 0.3s; 
+        }
+        nav a:hover { 
+            color: #ff6b6b; 
+        }
+        .container { 
+            max-width: 1200px; 
+            margin: 20px auto; 
+            padding: 20px; 
+            background: rgba(255, 255, 255, 0.9); 
+            border-radius: 15px; 
+            box-shadow: 0 0 20px rgba(0,0,0,0.2); 
+        }
+        .news-item { 
+            margin-bottom: 20px; 
+            border-bottom: 2px solid #ffa500; 
+            padding-bottom: 15px; 
+            background: #f9f9f9; 
+            padding: 15px; 
+            border-radius: 10px; 
+        }
+        .news-item h2 { 
+            color: #ff6b6b; 
+        }
+        .news-item p { 
+            color: #666; 
+        }
+        .games-section { 
+            margin-top: 40px; 
+        }
+        .game { 
+            display: inline-block; 
+            width: 30%; 
+            margin: 10px; 
+            text-align: center; 
+            border: 2px solid #ffa500; 
+            padding: 15px; 
+            border-radius: 10px; 
+            background: #fff; 
+            transition: transform 0.3s; 
+        }
+        .game:hover { 
+            transform: scale(1.05); 
+        }
+        .game img { 
+            width: 100%; 
+            height: 200px; 
+            object-fit: cover; 
+            border-radius: 10px; 
+        }
+        .trailers-section { 
+            margin-top: 40px; 
+        }
+        .trailer { 
+            margin-bottom: 30px; 
+            text-align: center; 
+            background: #f0f0f0; 
+            padding: 20px; 
+            border-radius: 10px; 
+            border: 2px solid #ff6b6b; 
+        }
+        .trailer h3 { 
+            color: #333; 
+        }
+        .trailer iframe { 
+            width: 100%; 
+            max-width: 560px; 
+            height: 315px; 
+            border: none; 
+            border-radius: 10px; 
+        }
+        .reviews-section { 
+            margin-top: 40px; 
+        }
+        .review { 
+            border: 2px solid #ffa500; 
+            padding: 15px; 
+            margin-bottom: 15px; 
+            border-radius: 10px; 
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%); 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+        }
+        .review .stars { 
+            color: #ff6b6b; 
+            font-size: 20px; 
+        }
+        .review-form { 
+            margin-top: 20px; 
+            background: #fff; 
+            padding: 20px; 
+            border-radius: 10px; 
+            border: 2px solid #ff6b6b; 
+        }
+        .review-form h3 { 
+            color: #ff6b6b; 
+        }
+        .review-form input[type="text"], .review-form textarea { 
+            width: 100%; 
+            padding: 12px; 
+            margin-bottom: 15px; 
+            border: 2px solid #ffa500; 
+            border-radius: 8px; 
+            font-size: 16px; 
+        }
+        .rating { 
+            display: flex; 
+            flex-direction: row-reverse; 
+            justify-content: flex-end; 
+            margin-bottom: 15px; 
+        }
+        .rating input { 
+            display: none; 
+        }
+        .rating label { 
+            font-size: 35px; 
+            color: #ddd; 
+            cursor: pointer; 
+            transition: color 0.3s; 
+        }
+        .rating input:checked ~ label { 
+            color: #ff6b6b; 
+        }
+        .rating label:hover, .rating label:hover ~ label { 
+            color: #ffa500; 
+        }
+        .review-form button { 
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%); 
+            color: white; 
+            padding: 12px 25px; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 16px; 
+            margin-right: 10px; 
+            transition: background 0.3s; 
+        }
+        .review-form button:hover { 
+            background: linear-gradient(135deg, #ffa500 0%, #ff6b6b 100%); 
+        }
+        .clear-button { 
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%); 
+        }
+        .clear-button:hover { 
+            background: linear-gradient(135deg, #d32f2f 0%, #f44336 100%); 
+        }
+        footer { 
+            text-align: center; 
+            padding: 15px; 
+            background: #333; 
+            color: #ffa500; 
+            margin-top: 20px; 
+            border-top: 3px solid #ff6b6b; 
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>GameNews</h1>
+        <p>Tu fuente de noticias sobre videojuegos</p>
+    </header>
+    <nav>
+        <a href="#home">Inicio</a>
+        <a href="#games">Juegos</a>
+        <a href="#reviews">Reseñas</a>
+        <a href="#trailers">Tráilers</a>
+        <a href="#contact">Contacto</a>
+    </nav>
+    <div class="container">
+        <section id="home">
+            <h2>Últimas Noticias</h2>
+            <div class="news-item">
+                <h2>Nuevo lanzamiento de Cyberpunk 2077: Edición Phantom Liberty</h2>
+                <p>CD Projekt Red anuncia la expansión más esperada del año. Incluye nuevas misiones, personajes y mejoras gráficas. Disponible desde el 26 de septiembre.</p>
+                <small>Publicado el 15 de septiembre de 2023</small>
+            </div>
+            <div class="news-item">
+                <h2>Reseña de Baldur's Gate 3: Un clásico moderno</h2>
+                <p>El RPG de Larian Studios recibe críticas unánimes por su narrativa profunda y mecánicas innovadoras. Puntuación: 10/10 en la mayoría de outlets.</p>
+                <small>Publicado el 10 de septiembre de 2023</small>
+            </div>
+            <div class="news-item">
+                <h2>Elden Ring gana premio al Juego del Año en los Game Awards</h2>
+                <p>FromSoftware se lleva el galardón principal por su obra maestra de soulslike, superando a competidores como God of War Ragnarök.</p>
+                <small>Publicado el 5 de septiembre de 2023</small>
+            </div>
+        </section>
+
+<section id="trailers" class="trailers-section">
+    <h2>Tráilers de Juegos</h2>
+
+    <div class="trailer">
+        <h3>Cyberpunk 2077 - Trailer Oficial</h3>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/DvVjkqB3LH0?si=NSpstF4UJhmnp0tf"
+            title="YouTube video player" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+
+    <div class="trailer">
+        <h3>Baldur's Gate 3 - Trailer Oficial</h3>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/OcP0WdH7rTs?si=AtVC6CVLxIi4KaCv"
+            title="YouTube video player" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+
+    <div class="trailer">
+        <h3>Elden Ring - Trailer Oficial</h3>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/6uT8wGtB3yQ?si=GojGJk3NOgN1BDfj"
+            title="YouTube video player" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+</section>
+
+
+        <section id="reviews" class="reviews-section">
+            <h2>Reseñas de Usuarios</h2>
+            <div id="reviews-list">
+            </div>
+            <div class="review-form">
+                <h3>Escribe tu reseña</h3>
+                <input type="text" id="game-name" placeholder="Nombre del juego" required>
+                <input type="text" id="review-author" placeholder="Tu nombre" required>
+                <div class="rating">
+                    <input type="radio" id="star5" name="rating" value="5"><label for="star5">★</label>
+                    <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
+                    <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
+                    <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
+                    <input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
+                </div>
+                <textarea id="review-text" placeholder="Explica por qué pusiste esa calificación..." rows="4" required></textarea>
+                <button onclick="addReview()">Enviar Reseña</button>
+                <button class="clear-button" onclick="clearReviews()">Limpiar Todas las Reseñas</button>
+            </div>
+        </section>
+    </div>
+    <footer>
+        <p>&copy; 2023 GameNews. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        function loadReviews() {
+            const reviews = JSON.parse(localStorage.getItem('reviews')) || [];
+            const reviewsList = document.getElementById('reviews-list');
+            reviewsList.innerHTML = '';
+            reviews.forEach(review => {
+                const reviewDiv = document.createElement('div');
+                reviewDiv.className = 'review';
+                const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+                reviewDiv.innerHTML = `
+                    <strong>${review.game} - ${review.author}:</strong>
+                    <div class="stars">${stars}</div>
+                    ${review.text} 
+                    <small>(${new Date(review.date).toLocaleDateString()})</small>
+                `;
+                reviewsList.appendChild(reviewDiv);
+            });
+        }
+        function addReview() {
+            const game = document.getElementById('game-name').value.trim();
+            const author = document.getElementById('review-author').value.trim();
+            const text = document.getElementById('review-text').value.trim();
+            const rating = document.querySelector('input[name="rating"]:checked');
+            if (game && author && text && rating) {
+                const reviews = JSON.parse(localStorage.getItem('reviews')) || [];
+                reviews.push({ game, author, text, rating: parseInt(rating.value), date: new Date().toISOString() });
+                localStorage.setItem('reviews', JSON.stringify(reviews));
+                document.getElementById('game-name').value = '';
+                document.getElementById('review-author').value = '';
+                document.getElementById('review-text').value = '';
+                document.querySelectorAll('input[name="rating"]').forEach(input => input.checked = false);
+                loadReviews();
+            } else {
+                alert('Por favor, completa todos los campos, incluyendo la calificación.');
+            }
+        }
+        function clearReviews() {
+            if (confirm('¿Estás seguro de que quieres eliminar todas las reseñas?')) {
+                localStorage.removeItem('reviews');
+                loadReviews();
+            }
+        }
+        window.onload = loadReviews;
+    </script>
+</body>
+</html>
